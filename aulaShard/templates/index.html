@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio - CRUD</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h1,
+        h2 {
+            color: #333;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f4f4f4;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        form {
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        input[type="text"] {
+            padding: 5px;
+        }
+
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .update-form {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Cardápio de Pratos</h1>
+        <a href="{{ url_for('sobremesas_index') }}">Gerenciar Sobremesas &rarr;</a>
+
+        <h2>Adicionar Novo Prato</h2>
+        <form action="{{ url_for('criar') }}" method="POST">
+            <input type="text" name="nome_prato" placeholder="Nome do Prato" required>
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <hr>
+
+        <h2>Pratos no Cardápio</h2>
+        {% if pratos %}
+        <ul>
+
+            {% for prato in pratos %}
+            <li>
+                <span>ID: {{ prato.id }} - {{ prato.nome }}</span>
+                <div class="acoes">
+                    <form action="{{ url_for('atualizar', prato_id=prato.id) }}" method="POST" class="update-form">
+                        <input type="text" name="novo_nome_prato" placeholder="Novo nome" required>
+                        <button type="submit">Atualizar</button>
+                    </form>
+                    <form action="{{ url_for('deletar', prato_id=prato.id) }}" method="POST">
+                        <button type="submit"
+                            style="background-color: #f44336; color: white; border: none;">Deletar</button>
+                    </form>
+                </div>
+            </li>
+            {% endfor %}
+
+        </ul>
+        {% else %}
+        <p>Nenhum prato cadastrado.</p>
+        {% endif %}
+    </div>
+</body>
+
+</html>

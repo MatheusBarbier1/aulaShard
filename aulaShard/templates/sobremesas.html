@@ -1,0 +1,55 @@
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio - Sobremesas</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 800px; margin: auto; }
+        h1, h2 { color: #333; }
+        ul { list-style-type: none; padding: 0; }
+        li { background: #f4f4f4; margin-bottom: 10px; padding: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; }
+        form { display: inline-block; margin-left: 10px; }
+        input[type="text"] { padding: 5px; }
+        button { padding: 5px 10px; cursor: pointer; }
+        .update-form { display: flex; align-items: center; }
+        .back-link { margin-bottom: 20px; display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('index') }}" class="back-link">&larr; Voltar para o Cardápio Principal</a>
+        <h1>Cardápio de Sobremesas</h1>
+
+        <h2>Adicionar Nova Sobremesa</h2>
+        <form action="{{ url_for('criar_sobremesa') }}" method="POST">
+            <input type="text" name="nome_sobremesa" placeholder="Nome da Sobremesa" required>
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <hr>
+
+        <h2>Sobremesas no Cardápio</h2>
+        {% if sobremesas %}
+            <ul>
+            {% for sobremesa in sobremesas %}
+                <li>
+                    <span>ID: {{ sobremesa.id }} - {{ sobremesa.nome }}</span>
+                    <div class="acoes">
+                        <form action="{{ url_for('atualizar_sobremesa', sobremesa_id=sobremesa.id) }}" method="POST" class="update-form">
+                            <input type="text" name="novo_nome_sobremesa" placeholder="Novo nome" required>
+                            <button type="submit">Atualizar</button>
+                        </form>
+                        <form action="{{ url_for('deletar_sobremesa', sobremesa_id=sobremesa.id) }}" method="POST">
+                            <button type="submit" style="background-color: #f44336; color: white; border: none;">Deletar</button>
+                        </form>
+                    </div>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nenhuma sobremesa cadastrada.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
